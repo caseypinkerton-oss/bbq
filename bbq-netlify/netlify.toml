@@ -1,4 +1,8 @@
 [build]
+  # The page needs no build step. This only installs the function's npm
+  # dependency (@netlify/blobs) so it is bundled with the function; without
+  # it the deployed /api crashes with "Cannot find package '@netlify/blobs'".
+  command = "npm install --no-audit --no-fund"
   publish = "."
 
 [functions]
