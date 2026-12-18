@@ -1,0 +1,4 @@
+# The site lives in the bbq-netlify/ folder. Once the base directory is set,
+# Netlify reads bbq-netlify/netlify.toml for the rest of the build settings.
+[build]
+  base = "bbq-netlify"
