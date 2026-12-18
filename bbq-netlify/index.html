@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<title>Josh &amp; Sam’s BBQ Bonanza</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{
+  --bg:#fbf6ee; --card:#ffffff; --ink:#2b2118; --muted:#7a6a5a; --line:#e6dccd;
+  --accent:#d9480f; --accent-ink:#ffffff; --cell:#fffdf9; --past:#f1ebe0; --best:#fff1d6;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#1a1511; --card:#241e18; --ink:#f4ebdf; --muted:#b4a38f; --line:#3a3027;
+    --accent:#ff8a4c; --accent-ink:#1a1511; --cell:#201a15; --past:#1a1511; --best:#3a2c14;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#1a1511; --card:#241e18; --ink:#f4ebdf; --muted:#b4a38f; --line:#3a3027;
+  --accent:#ff8a4c; --accent-ink:#1a1511; --cell:#201a15; --past:#1a1511; --best:#3a2c14;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;line-height:1.4}
+.wrap{max-width:860px;margin:0 auto;padding:18px 14px 40px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(26px,6vw,38px);margin:6px 0 2px;letter-spacing:-.5px}
+.sub{color:var(--muted);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+.join label{font-weight:700;display:block;margin-bottom:6px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input[type=text]{flex:1;min-width:160px;padding:10px 12px;font:inherit;border:1px solid var(--line);border-radius:10px;background:var(--cell);color:var(--ink)}
+button{font:inherit;cursor:pointer}
+.btn{padding:10px 16px;border:0;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-weight:700}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.link{background:none;border:0;color:var(--muted);text-decoration:underline;padding:0}
+.hint{color:var(--muted);font-size:14px;margin:8px 0 0}
+.status{font-size:14px;color:var(--muted);margin:0 0 10px}
+.me{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.legend{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:14px;margin-top:4px}
+.legend span.p{display:inline-flex;align-items:center;gap:5px}
+.key{display:flex;gap:16px;font-size:14px;color:var(--muted);margin-top:10px;flex-wrap:wrap}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.cal-head h2{margin:0;font-family:Georgia,serif;font-size:22px}
+.nav{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--cell);color:var(--ink);font-size:18px}
+.nav:disabled{opacity:.35;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.dow{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:center;padding:2px 0}
+.day{min-height:84px;border:1px solid var(--line);border-radius:8px;background:var(--cell);padding:4px;text-align:left;color:var(--ink);display:flex;flex-direction:column;gap:3px;position:relative;overflow:hidden}
+.day.empty{border:0;background:transparent;cursor:default}
+.day.past{background:var(--past);color:var(--muted);cursor:default;opacity:.6}
+.day.best{background:var(--best);border-color:var(--accent)}
+.day:not(.empty):not(.past):hover{border-color:var(--accent)}
+.day .n{font-size:12px;font-weight:700}
+.day .n em{font-style:normal;float:right;font-weight:400;color:var(--muted)}
+.shapes{display:flex;flex-wrap:wrap;gap:2px;align-items:center;min-height:13px}
+.shapes svg{width:11px;height:11px;flex:none}
+.best-list{margin:0;padding-left:18px}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);padding:18px;width:min(92vw,420px)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog h3{margin:0 0 10px;font-family:Georgia,serif;font-size:22px}
+.slot{display:flex;align-items:center;gap:10px;width:100%;padding:12px;margin:8px 0;border-radius:12px;border:2px solid var(--line);background:var(--cell);color:var(--ink);text-align:left;font-weight:700}
+.slot.on{border-color:var(--accent);background:var(--best)}
+.slot svg{width:22px;height:22px;flex:none}
+.who{font-size:14px;color:var(--muted);margin:2px 0 6px}
+.who div{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:3px 0}
+@media (max-width:520px){.day{min-height:64px;padding:3px}.shapes svg{width:10px;height:10px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Josh &amp; Sam’s BBQ Bonanza 🍖</h1>
+  <p class="sub">Tell us when you’re free so we can pick a date. Pop your name in, then tap the days that work.</p>
+
+  <div class="card join" id="joinCard">
+    <div id="joinForm">
+      <label for="nameIn">Your name</label>
+      <div class="row">
+        <input type="text" id="nameIn" maxlength="30" placeholder="e.g. Alex" autocomplete="username">
+      </div>
+      <label for="pwIn" style="margin-top:10px">Password</label>
+      <div class="row">
+        <input type="password" id="pwIn" maxlength="60" placeholder="Any password" autocomplete="current-password" style="flex:1;min-width:160px;padding:10px 12px;font:inherit;border:1px solid var(--line);border-radius:10px;background:var(--cell);color:var(--ink)">
+        <button class="btn" id="joinBtn">Let’s go</button>
+      </div>
+      <p class="hint" id="joinMsg">First time? Pick any password. Next time, use the same name and password to come back and change your answers. It’s just to stop others editing your dots, so don’t reuse a real password.</p>
+    </div>
+    <div class="me" id="meBox" hidden>
+      <svg width="18" height="18" viewBox="0 0 12 12" aria-hidden="true"><circle id="meDot" cx="6" cy="6" r="5.5"/></svg>
+      <span>You’re <strong id="meName"></strong>.</span>
+      <button class="link" id="switchBtn">Not you?</button>
+    </div>
+    <div class="key">
+      <span><svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5.5" fill="currentColor"/></svg> Dot = free for lunch</span>
+      <span><svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><polygon points="6,0.5 11.5,11 0.5,11" fill="currentColor"/></svg> Triangle = free for dinner</span>
+    </div>
+    <div class="legend" id="legend"></div>
+  </div>
+
+  <p class="status" id="status">Loading…</p>
+
+  <div class="card">
+    <div class="cal-head">
+      <button class="nav" id="prev" aria-label="Previous month">←</button>
+      <h2 id="monthTitle"></h2>
+      <button class="nav" id="next" aria-label="Next month">→</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <div class="card" id="bestCard" hidden>
+    <strong>Most popular so far</strong>
+    <ol class="best-list" id="bestList"></ol>
+  </div>
+</div>
+
+<dialog id="dlg">
+  <h3 id="dlgTitle"></h3>
+  <button class="slot" id="lunchBtn"></button>
+  <button class="slot" id="dinnerBtn"></button>
+  <div class="who" id="dlgWho"></div>
+  <div class="row" style="justify-content:flex-end"><button class="btn ghost" id="closeBtn">Done</button></div>
+</dialog>
+
+<script>
+(function(){
+  var PALETTE=['#e6194b','#3b82f6','#16a34a','#f59e0b','#9333ea','#0891b2','#db2777','#84cc16','#92400e','#4f46e5','#0d9488','#78716c'];
+  var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var DOW=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  var people={}, slots=[], me=null, viewY, viewM, openDate=null, loaded=false, pending=0;
+  var $=function(id){return document.getElementById(id)};
+
+  var now=new Date();
+  var todayISO=iso(now.getFullYear(),now.getMonth(),now.getDate());
+  var minIdx=Math.max(2027*12, now.getFullYear()*12+now.getMonth());
+  var maxIdx=minIdx+8;
+  viewY=Math.floor(minIdx/12); viewM=minIdx%12;
+
+  function pad(n){return n<10?'0'+n:''+n}
+  function iso(y,m,d){return y+'-'+pad(m+1)+'-'+pad(d)}
+  var NS='http://www.w3.org/2000/svg';
+  function shape(kind,color){
+    var svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox','0 0 12 12');
+    var el;
+    if(kind==='L'){el=document.createElementNS(NS,'circle');el.setAttribute('cx',6);el.setAttribute('cy',6);el.setAttribute('r',5.5)}
+    else{el=document.createElementNS(NS,'polygon');el.setAttribute('points','6,0.5 11.5,11 0.5,11')}
+    el.setAttribute('fill',color);svg.appendChild(el);return svg;
+  }
+  function colorOf(pid){var p=people[pid];return PALETTE[(p?p.color:0)%PALETTE.length]}
+  function nameOf(pid){return people[pid]?people[pid].name:pid}
+
+  /* ---------- server ---------- */
+  async function post(body){
+    var r=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    var j={};try{j=await r.json()}catch(e){}
+    if(!r.ok)throw new Error(j.error||'Something went wrong. Please try again.');
+    return j;
+  }
+  async function load(){
+    if(pending>0)return;
+    try{
+      var r=await fetch('/api',{cache:'no-store'});
+      if(!r.ok)throw new Error('load');
+      var j=await r.json();
+      if(pending>0)return;
+      var m={};j.people.forEach(function(p){m[p.pid]={name:p.name,color:p.color}});
+      people=m;slots=j.slots;loaded=true;
+      if(me&&people[me.pid])me.color=people[me.pid].color;
+      render();
+    }catch(e){
+      $('status').textContent='Couldn’t load replies. Check your connection and try reloading.';
+    }
+  }
+
+  /* ---------- identity ---------- */
+  function saveLocal(name,pw){try{localStorage.setItem('bbq-login',JSON.stringify({name:name,password:pw}))}catch(e){}}
+  function loadLocal(){try{return JSON.parse(localStorage.getItem('bbq-login')||'null')}catch(e){return null}}
+  function clearLocal(){try{localStorage.removeItem('bbq-login')}catch(e){}}
+  var JOIN_HINT=$('joinMsg').textContent;
+
+  async function join(name,pw,silent){
+    var msg=$('joinMsg');
+    name=name.trim().replace(/\s+/g,' ');
+    if(!name){msg.textContent='Please type your name first.';$('nameIn').focus();return}
+    if(!pw){msg.textContent='Please enter a password. You’ll need it to come back and edit.';$('pwIn').focus();return}
+    $('joinBtn').disabled=true;
+    try{
+      var j=await post({action:'login',name:name,password:pw});
+      me={pid:j.person.pid,name:j.person.name,color:j.person.color,pw:pw};
+      people[me.pid]={name:me.name,color:me.color};
+      saveLocal(me.name,pw);
+      $('pwIn').value='';msg.textContent=JOIN_HINT;
+      showMe();render();load();
+    }catch(e){
+      if(silent)clearLocal();else msg.textContent=e.message;
+    }finally{
+      $('joinBtn').disabled=false;
+    }
+  }
+  function showMe(){
+    var on=!!me;
+    $('joinForm').hidden=on;$('meBox').hidden=!on;
+    if(on){$('meName').textContent=me.name;$('meDot').setAttribute('fill',PALETTE[me.color%PALETTE.length])}
+  }
+
+  /* ---------- data ---------- */
+  function byDate(){
+    var m={};
+    slots.forEach(function(s){(m[s.date]=m[s.date]||{L:[],D:[]})[s.slot].push(s.person)});
+    return m;
+  }
+  function has(date,k){return me&&slots.some(function(s){return s.date===date&&s.person===me.pid&&s.slot===k})}
+
+  async function toggle(date,k){
+    if(!me)return;
+    var on=!has(date,k);
+    if(on)slots.push({date:date,person:me.pid,slot:k});
+    else slots=slots.filter(function(s){return !(s.date===date&&s.person===me.pid&&s.slot===k)});
+    render();
+    pending++;
+    try{await post({action:'set',name:me.name,password:me.pw,date:date,slot:k,on:on})}
+    catch(e){$('status').textContent=e.message}
+    finally{pending--;if(!pending)load()}
+  }
+
+  /* ---------- render ---------- */
+  function render(){
+    renderLegend();renderCal();renderBest();renderStatus();
+    if(openDate)renderDialog();
+  }
+  function renderStatus(){
+    var n=Object.keys(people).length;
+    $('status').textContent=loaded?(n===0?'No one’s replied yet. Be the first!':n+(n===1?' person has':' people have')+' replied so far.'):'Loading…';
+  }
+  function renderLegend(){
+    var box=$('legend');box.textContent='';
+    Object.keys(people).sort(function(a,b){return people[a].name.localeCompare(people[b].name)}).forEach(function(pid){
+      var s=document.createElement('span');s.className='p';
+      var c=PALETTE[people[pid].color%PALETTE.length];
+      s.appendChild(shape('L',c));s.appendChild(shape('D',c));
+      s.querySelectorAll('svg').forEach(function(x){x.setAttribute('width',12);x.setAttribute('height',12)});
+      var t=document.createElement('span');t.textContent=people[pid].name+(me&&me.pid===pid?' (you)':'');
+      s.appendChild(t);box.appendChild(s);
+    });
+  }
+  function renderCal(){
+    var idx=viewY*12+viewM;
+    $('prev').disabled=idx<=minIdx;$('next').disabled=idx>=maxIdx;
+    $('monthTitle').textContent=MONTHS[viewM]+' '+viewY;
+    var g=$('grid');g.textContent='';
+    DOW.forEach(function(d){var e=document.createElement('div');e.className='dow';e.textContent=d;g.appendChild(e)});
+    var first=new Date(viewY,viewM,1), lead=(first.getDay()+6)%7, days=new Date(viewY,viewM+1,0).getDate();
+    var data=byDate(), best=bestDates();
+    for(var i=0;i<lead;i++){var b=document.createElement('div');b.className='day empty';g.appendChild(b)}
+    for(var d=1;d<=days;d++){
+      var key=iso(viewY,viewM,d), past=key<todayISO, rec=data[key]||{L:[],D:[]};
+      var cell=document.createElement('button');
+      cell.className='day'+(past?' past':'')+(best[key]?' best':'');
+      cell.dataset.date=key;
+      if(past)cell.disabled=true;
+      var total=new Set(rec.L.concat(rec.D)).size;
+      var n=document.createElement('div');n.className='n';n.textContent=d;
+      if(total){var em=document.createElement('em');em.textContent=total;n.appendChild(em)}
+      cell.appendChild(n);
+      [['L',rec.L],['D',rec.D]].forEach(function(pair){
+        var row=document.createElement('div');row.className='shapes';
+        pair[1].slice().sort().forEach(function(pid){row.appendChild(shape(pair[0],colorOf(pid)))});
+        cell.appendChild(row);
+      });
+      cell.setAttribute('aria-label',d+' '+MONTHS[viewM]+', '+total+' available');
+      g.appendChild(cell);
+    }
+  }
+  function bestDates(){
+    var data=byDate(),arr=[];
+    Object.keys(data).forEach(function(k){
+      if(k<todayISO)return;
+      var c=new Set(data[k].L.concat(data[k].D)).size;
+      if(c>0)arr.push({k:k,c:c});
+    });
+    arr.sort(function(a,b){return b.c-a.c||(a.k<b.k?-1:1)});
+    var top=arr.slice(0,3),out={};
+    if(top.length&&top[0].c>1)top.forEach(function(t){if(t.c===top[0].c)out[t.k]=1});
+    out._list=top;
+    return out;
+  }
+  function renderBest(){
+    var list=bestDates()._list||[];
+    $('bestCard').hidden=!list.length;
+    var ol=$('bestList');ol.textContent='';
+    list.forEach(function(t){
+      var p=t.k.split('-'),dt=new Date(+p[0],+p[1]-1,+p[2]);
+      var li=document.createElement('li');
+      li.textContent=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][dt.getDay()]+' '+(+p[2])+' '+MONTHS[+p[1]-1]+': '+t.c+(t.c===1?' person':' people');
+      ol.appendChild(li);
+    });
+  }
+
+  /* ---------- dialog ---------- */
+  function openDay(date){
+    if(!me){
+      $('joinMsg').textContent='Pop your name and a password in first, then tap a day.';
+      $('nameIn').focus();
+      window.scrollTo({top:0,behavior:'smooth'});
+      return;
+    }
+    openDate=date;renderDialog();
+    var dlg=$('dlg');if(!dlg.open)dlg.showModal();
+  }
+  function fmt(date){
+    var p=date.split('-'),dt=new Date(+p[0],+p[1]-1,+p[2]);
+    return ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][dt.getDay()]+' '+(+p[2])+' '+MONTHS[+p[1]-1];
+  }
+  function renderDialog(){
+    $('dlgTitle').textContent=fmt(openDate);
+    [['L','lunchBtn','Free for lunch'],['D','dinnerBtn','Free for dinner']].forEach(function(x){
+      var b=$(x[1]);b.textContent='';
+      var on=has(openDate,x[0]);
+      b.className='slot'+(on?' on':'');
+      b.appendChild(shape(x[0],PALETTE[me.color%PALETTE.length]));
+      var t=document.createElement('span');t.textContent=x[2]+(on?' ✓':'');
+      b.appendChild(t);
+    });
+    var rec=byDate()[openDate]||{L:[],D:[]}, w=$('dlgWho');w.textContent='';
+    [['L','Lunch',rec.L],['D','Dinner',rec.D]].forEach(function(x){
+      var row=document.createElement('div');
+      var lab=document.createElement('strong');lab.textContent=x[1]+':';row.appendChild(lab);
+      if(!x[2].length){var none=document.createElement('span');none.textContent='nobody yet';row.appendChild(none)}
+      x[2].slice().sort().forEach(function(pid){
+        var s=document.createElement('span');s.style.display='inline-flex';s.style.alignItems='center';s.style.gap='4px';
+        var sh=shape(x[0],colorOf(pid));sh.setAttribute('width',12);sh.setAttribute('height',12);
+        s.appendChild(sh);var tn=document.createElement('span');tn.textContent=nameOf(pid);s.appendChild(tn);row.appendChild(s);
+      });
+      w.appendChild(row);
+    });
+  }
+
+  /* ---------- wiring ---------- */
+  $('grid').addEventListener('click',function(e){
+    var c=e.target.closest('.day');if(!c||!c.dataset.date||c.disabled)return;openDay(c.dataset.date);
+  });
+  $('lunchBtn').addEventListener('click',function(){toggle(openDate,'L')});
+  $('dinnerBtn').addEventListener('click',function(){toggle(openDate,'D')});
+  $('closeBtn').addEventListener('click',function(){$('dlg').close()});
+  $('dlg').addEventListener('close',function(){openDate=null});
+  $('prev').addEventListener('click',function(){viewM--;if(viewM<0){viewM=11;viewY--}renderCal()});
+  $('next').addEventListener('click',function(){viewM++;if(viewM>11){viewM=0;viewY++}renderCal()});
+  $('joinBtn').addEventListener('click',function(){join($('nameIn').value,$('pwIn').value)});
+  $('nameIn').addEventListener('keydown',function(e){if(e.key==='Enter')$('pwIn').focus()});
+  $('pwIn').addEventListener('keydown',function(e){if(e.key==='Enter')join($('nameIn').value,$('pwIn').value)});
+  $('switchBtn').addEventListener('click',function(){me=null;clearLocal();showMe();$('nameIn').value='';$('nameIn').focus();render()});
+
+  render();
+  load();
+  setInterval(load,10000);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)load()});
+  var saved=loadLocal();
+  if(saved&&saved.name&&saved.password){$('nameIn').value=saved.name;join(saved.name,saved.password,true)}
+})();
+</script>
+</body>
+</html>
