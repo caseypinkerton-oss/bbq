@@ -1,0 +1,11 @@
+# The site lives in the bbq-netlify/ folder: a static index.html plus a
+# Netlify Function (netlify/functions/api.mjs) that stores data in Netlify Blobs.
+# There is no build step; Netlify installs the function's npm dependencies
+# from bbq-netlify/package.json and publishes the folder as-is.
+[build]
+  base = "bbq-netlify"
+  # Paths below are relative to the base directory.
+  publish = "."
+
+[functions]
+  directory = "netlify/functions"
